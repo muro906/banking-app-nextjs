@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
-import { Inter, IBM_Plex_Serif } from "next/font/google";
+import { Inter, IBM_Plex_Serif, } from "next/font/google";
 import './globals.css';
+import { cn } from "@/lib/utils";
+
 
 const inter = Inter({ subsets: ["latin"] , variable: '--font-inter'});
 

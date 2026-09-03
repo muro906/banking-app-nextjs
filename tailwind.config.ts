@@ -1,5 +1,12 @@
 import type { Config } from "tailwindcss";
 
+// The shadcn/ui tokens in app/globals.css are plain oklch() values. Tailwind v3
+// needs an <alpha-value> placeholder to support opacity modifiers such as
+// `outline-ring/50` or `bg-primary/80`, so mix toward transparent to synthesize
+// the alpha channel.
+const token = (name: string) =>
+  `color-mix(in oklch, var(--${name}) calc(<alpha-value> * 100%), transparent)`;
+
 const config = {
   darkMode: ["class"],
   content: [
@@ -20,6 +27,39 @@ const config = {
     },
     extend: {
       colors: {
+        // shadcn/ui design tokens. The component files reference these as
+        // `bg-popover`, `border-border`, etc. The CSS variables themselves are
+        // declared in app/globals.css.
+        border: token("border"),
+        input: token("input"),
+        ring: token("ring"),
+        background: token("background"),
+        foreground: token("foreground"),
+        primary: {
+          DEFAULT: token("primary"),
+          foreground: token("primary-foreground"),
+        },
+        secondary: {
+          DEFAULT: token("secondary"),
+          foreground: token("secondary-foreground"),
+        },
+        destructive: token("destructive"),
+        muted: {
+          DEFAULT: token("muted"),
+          foreground: token("muted-foreground"),
+        },
+        accent: {
+          DEFAULT: token("accent"),
+          foreground: token("accent-foreground"),
+        },
+        popover: {
+          DEFAULT: token("popover"),
+          foreground: token("popover-foreground"),
+        },
+        card: {
+          DEFAULT: token("card"),
+          foreground: token("card-foreground"),
+        },
         fill: {
           1: "rgba(255, 255, 255, 0.10)",
         },
